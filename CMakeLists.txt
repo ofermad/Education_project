@@ -11,8 +11,12 @@ endif()
 
 project ("My_future_project")
 
+find_package(Boost REQUIRED)
+
 # Добавьте источник в исполняемый файл этого проекта.
-add_executable (My_future_project "My_future_project.cpp" "My_future_project.h")
+add_executable (My_future_project "src/My_future_project.cpp" "src/My_future_project.h" "client/Source1.cpp" "client/Header1.h" "server/Source2.cpp" "server/Header2.h")
+
+target_link_libraries(My_future_project PRIVATE Boost::headers)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET My_future_project PROPERTY CXX_STANDARD 20)
